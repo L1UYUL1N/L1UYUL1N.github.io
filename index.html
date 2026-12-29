@@ -352,17 +352,23 @@
     /* Gallery */
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
       margin-top: 0.6rem;
     }
     .gallery figure {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 0.55rem;
+      padding: 0.45rem;
     }
-    .gallery img { border-radius: 10px; width: 100%; }
+    .gallery img {
+      border-radius: 10px;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 220px;
+      object-fit: cover;
+    }
     .gallery figcaption {
       font-size: 0.73rem;
       color: var(--muted-2);
@@ -435,6 +441,7 @@
       .shot-row { grid-template-columns: 90px minmax(0, 1fr); }
       main { padding-top: 2.6rem; }
       .card { padding: 1rem; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
