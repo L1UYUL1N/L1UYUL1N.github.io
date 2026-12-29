@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huawei Health | LIUYULIN A206211 e-Portfolio</title>
+  <meta name="description" content="e-Portfolio of LIUYULIN (A206211) for TM2213 Mobile Application Programming: Huawei Health, SDG 3, Labs 1-5, Project 1 and Project 2." />
+  <style>
+    :root {
+      --bg: #09090c;
+      --bg-soft: #101015;
+      --card: #15151b;
+      --card-2: #1b1b22;
+      --text: #f5f5f7;
+      --muted: #a7a7b2;
+      --muted-2: #777783;
+      --orange: #ff7a1a;
+      --orange-soft: #ffb16d;
+      --mint: #38d39f;
+      --violet: #a78bfa;
+      --pink: #ff6b8b;
+      --sky: #5cc8ff;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.30);
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 480px at 85% -10%, rgba(255, 122, 26, 0.12), transparent 55%),
+        radial-gradient(800px 420px at 8% 10%, rgba(56, 211, 159, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      color: #ffd7b5;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      padding: 0.8rem 1.5rem;
+      background: rgba(9, 9, 12, 0.86);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .brand span { color: var(--orange); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 650;
+      padding: 0.42rem 0.72rem;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 122, 26, 0.12);
+      outline: none;
+    }
+
+    /* Hero */
+    header {
+      padding: 4.8rem 1.5rem 3.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--orange-soft);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      margin-bottom: 0.7rem;
+    }
+    h1 em { font-style: normal; color: var(--orange); }
+    .hero-sub {
+      font-size: 1.03rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 1.35rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.35rem;
+    }
+    .meta-pill {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 999px;
+      padding: 0.34rem 0.75rem;
+      font-size: 0.82rem;
+      color: #d8d8df;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-weight: 750;
+      font-size: 0.88rem;
+      padding: 0.72rem 1.05rem;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      transition: transform 0.16s, background 0.16s, border-color 0.16s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--orange); color: #1a0b02; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+    .hero-art {
+      justify-self: end;
+      width: min(100%, 310px);
+      padding: 10px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: linear-gradient(145deg, rgba(255, 122, 26, 0.18), rgba(255, 255, 255, 0.025));
+      box-shadow: var(--shadow);
+      transform: rotate(2deg);
+    }
+    .hero-art img { border-radius: 22px; }
+
+    /* Layout */
+    main { max-width: var(--max); margin: 0 auto; padding: 3.6rem 1.25rem 5rem; }
+    section { margin-bottom: 4.5rem; scroll-margin-top: 84px; }
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.8rem;
+      margin: 0 0 2.2rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+    .stat strong { display: block; font-size: 1.55rem; color: var(--text); line-height: 1.2; }
+    .stat span { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
+
+    /* About / overview */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+    }
+    .panel p + p { margin-top: 0.9rem; }
+    .panel p { color: #c7c7d0; font-size: 0.96rem; }
+    .sdg-card {
+      border-left: 4px solid var(--orange);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .sdg-card strong { color: var(--orange-soft); display: block; margin-bottom: 0.4rem; }
+    .sdg-card p { color: var(--muted); }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.78rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .card h3 { font-size: 1.06rem; line-height: 1.35; letter-spacing: -0.01em; }
+    .pill {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      color: var(--orange-soft);
+      background: rgba(255, 122, 26, 0.12);
+      white-space: nowrap;
+    }
+    .pill.mint { color: var(--mint); background: rgba(56, 211, 159, 0.12); }
+    .pill.violet { color: #c4b5fd; background: rgba(167, 139, 250, 0.14); }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .card p strong { color: #e7e7ee; }
+    .card-shot {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: #08080a;
+    }
+    .shot-row {
+      display: grid;
+      grid-template-columns: 115px minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+    .shot-row .card-shot { max-height: 270px; }
+    .card .btn-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.55rem; padding-top: 0.2rem; }
+    .card .btn { padding: 0.55rem 0.8rem; font-size: 0.8rem; border-radius: 9px; }
+
+    /* Video */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Projects */
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .project-card + .project-card { margin-top: 1.5rem; }
+    .project-card .video-wrap { margin-top: 0.2rem; }
+    .project-copy h3 { font-size: 1.35rem; margin-bottom: 0.2rem; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    .tag {
+      font-size: 0.73rem;
+      color: #d2d2dc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.25rem 0.5rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .project-copy p { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.65rem; }
+    .project-copy p strong { color: #f0f0f5; }
+    .project-copy ul {
+      margin: 0.3rem 0 0.9rem 1.1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .project-copy li { margin-bottom: 0.3rem; }
+    .project-copy li::marker { color: var(--orange); }
+    .project-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .project-links .btn { padding: 0.58rem 0.82rem; font-size: 0.8rem; }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.6rem;
+    }
+    .gallery figure {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.55rem;
+    }
+    .gallery img { border-radius: 10px; width: 100%; }
+    .gallery figcaption {
+      font-size: 0.73rem;
+      color: var(--muted-2);
+      text-align: center;
+      padding: 0.4rem 0.2rem 0.15rem;
+    }
+
+    /* Reflection */
+    .reflection {
+      background:
+        linear-gradient(140deg, rgba(255, 122, 26, 0.10), rgba(56, 211, 159, 0.055)),
+        var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.55rem;
+    }
+    .reflection p { color: #d0d0d9; font-size: 0.97rem; margin-bottom: 0.85rem; }
+    .reflection p:last-child { margin-bottom: 0; }
+    .reflection strong { color: var(--orange-soft); }
+
+    /* Skills / resources */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .skill {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      color: #dfdfe7;
+      border-radius: 999px;
+      padding: 0.46rem 0.8rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .resource-list { list-style: none; display: grid; gap: 0.65rem; }
+    .resource-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .resource-list a { color: var(--sky); text-decoration: none; font-weight: 650; }
+    .resource-list a:hover { text-decoration: underline; }
+    .resource-list strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted-2);
+      font-size: 0.84rem;
+    }
+    footer a { color: var(--orange-soft); text-decoration: none; }
+    footer p + p { margin-top: 0.35rem; }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { justify-self: start; width: 230px; transform: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      nav { justify-content: center; }
+      .nav-links { justify-content: center; }
+    }
+    @media (max-width: 520px) {
+      header { padding-top: 3rem; }
+      .shot-row { grid-template-columns: 90px minmax(0, 1fr); }
+      main { padding-top: 2.6rem; }
+      .card { padding: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary navigation">
+    <a class="brand" href="#home">HUAWEI <span>HEALTH</span> · e-Portfolio</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#labs">Labs</a>
+      <a href="#projects">Projects</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#skills">Skills</a>
+      <a href="#resources">Resources</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">TM2213 Mobile Application Programming</div>
+        <h1>Huawei <em>Health</em></h1>
+        <p class="hero-sub">
+          A connected, persistent and sensor-aware Android app for <strong>SDG 3 — Good Health and Well-being</strong>.
+          This e-Portfolio documents my progress from Lab 1 to Project 2 as <strong>LIUYULIN (A206211)</strong>,
+          FTSM, Universiti Kebangsaan Malaysia.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill">LIUYULIN</span>
+          <span class="meta-pill">A206211</span>
+          <span class="meta-pill">Instructor: Dr. Norizal</span>
+          <span class="meta-pill">Type A · Set 5</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View Project 2</a>
+          <a class="btn btn-ghost" href="https://github.com/L1UYUL1N" target="_blank" rel="noopener">GitHub Profile</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCnlIvpnMTNaFD-RhlowQicw" target="_blank" rel="noopener">YouTube Channel</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/images/hero.png" alt="Huawei Health Today dashboard with activity, nutrition, sleep and wellness cards" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-kicker">About</div>
+      <h2>One app, one health goal</h2>
+      <p class="section-sub">
+        Huawei Health helps students in Malaysia turn small daily choices into a visible wellness score.
+        Project 1 established the UI, navigation and shared ViewModel. Project 2 added Room persistence,
+        Firebase Firestore integration, a live REST API and two hardware sensors.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><strong>9</strong><span>Screens in Project 2</span></div>
+        <div class="stat"><strong>5</strong><span>Bottom-bar functions</span></div>
+        <div class="stat"><strong>4</strong><span>Project 2 technical pillars</span></div>
+        <div class="stat"><strong>11</strong><span>JVM unit tests passing</span></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel">
+          <p>
+            <strong>What Huawei Health does.</strong> Students log four kinds of check-ins — workout, sleep,
+            meal and weight. Today summarises the day, History keeps the records, Insights visualises the week,
+            and Profile stores personal goals. A single <code>HealthViewModel</code> keeps every screen in sync.
+          </p>
+          <p>
+            <strong>What Project 2 adds.</strong> The app now has nine screens: the five bottom tabs, a record
+            detail screen, and three new Project 2 screens opened from the <code>Live Tools</code> card on Today.
+            Environment shows live air quality from Open-Meteo and uses the GPS sensor for coordinates.
+            Movement reads the accelerometer in real time. Community stores wellness pledges in Firebase
+            Firestore and can back up Room check-ins.
+          </p>
+          <p>
+            <strong>Why SDG 3?</strong> Malaysian university students often sit for long study sessions and
+            struggle to maintain consistent movement, sleep and diet. A simple, private journal makes those
+            habits visible without a complicated account or a subscription.
+          </p>
+        </div>
+        <div class="panel sdg-card">
+          <strong>SDG 3 — Good Health and Well-being</strong>
+          <p>
+            The app targets three everyday behaviours: moving more, sleeping better and eating with balance.
+            Air-quality context helps students choose whether an outdoor workout is appropriate, while the
+            community board provides gentle accountability.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABS -->
+    <section id="labs">
+      <div class="section-kicker">Lab Submissions · Lab 1–Lab 5</div>
+      <h2>Building the foundation, step by step</h2>
+      <p class="section-sub">
+        Each lab added one Android skill. The video for each lab and a reflection on what I actually changed are below.
+      </p>
+
+      <div class="card-grid">
+        <!-- Lab 1 -->
+        <article class="card">
+          <div class="card-top">
+            <h3>Lab 1 — UI layouts with Jetpack Compose</h3>
+            <span class="pill">Compose</span>
+          </div>
+          <div class="shot-row">
+            <img class="card-shot" src="assets/images/lab1.png" alt="Huawei Health Today dashboard built from Compose cards and rows" loading="lazy" />
+            <div>
+              <p><strong>What I built:</strong> nested <code>Row</code>, <code>Column</code>, <code>Box</code>, <code>Card</code> and <code>LazyVerticalGrid</code> layouts for the health dashboard.</p>
+              <p><strong>Reflection:</strong> I learned that modifier order matters: padding before background changes the painted area, while padding after it changes the space around it. Using a two-column grid made the metric cards adapt on the emulator.</p>
+            </div>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/FMg-4FJlKYg" title="Lab 1 UI Components demo" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=FMg-4FJlKYg" target="_blank" rel="noopener">Watch Lab 1 on YouTube</a>
+          </div>
+        </article>
+
+        <!-- Lab 2 -->
+        <article class="card">
+          <div class="card-top">
+            <h3>Lab 2 — State and interaction</h3>
+            <span class="pill mint">State</span>
+          </div>
+          <div class="shot-row">
+            <img class="card-shot" src="assets/images/lab2.png" alt="Huawei Health new check-in form with text fields and selectable entry types" loading="lazy" />
+            <div>
+              <p><strong>What I built:</strong> form fields, selectable entry types and validation using <code>rememberSaveable</code> and <code>mutableStateOf</code>.</p>
+              <p><strong>Reflection:</strong> Keeping input in observable state made the Add screen update immediately. I also learned to move shared data into the ViewModel instead of duplicating it in each composable.</p>
+            </div>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/eMA9eD3h_Tk" title="Lab 2 state and interaction demo" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=eMA9eD3h_Tk" target="_blank" rel="noopener">Watch Lab 2 on YouTube</a>
+          </div>
+        </article>
+
+        <!-- Lab 3 -->
+        <article class="card">
+          <div class="card-top">
+            <h3>Lab 3 — Material Design theme</h3>
+            <span class="pill violet">Material 3</span>
+          </div>
+          <div class="shot-row">
+            <img class="card-shot" src="assets/images/lab3.png" alt="Huawei Health Insights screen with orange and mint theme" loading="lazy" />
+            <div>
+              <p><strong>What I built:</strong> a dark Material 3 theme with orange/mint accents, typography and shared card shapes.</p>
+              <p><strong>Reflection:</strong> Centralising colours prevented inconsistent screens. I also had to check contrast on the dark surface, because a colour that looks good in the palette can become unreadable behind a chart.</p>
+            </div>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/KF6oLI45dZo" title="Lab 3 Material Design demo" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=KF6oLI45dZo" target="_blank" rel="noopener">Watch Lab 3 on YouTube</a>
+          </div>
+        </article>
+
+        <!-- Lab 4 -->
+        <article class="card">
+          <div class="card-top">
+            <h3>Lab 4 — Navigation and ViewModel</h3>
+            <span class="pill">Navigation</span>
+          </div>
+          <div class="shot-row">
+            <img class="card-shot" src="assets/images/lab4.png" alt="Huawei Health History screen list of Room-backed entries" loading="lazy" />
+            <div>
+              <p><strong>What I built:</strong> <code>NavHost</code> routes, a shared <code>HealthViewModel</code>, a detail argument and a five-item bottom bar.</p>
+              <p><strong>Reflection:</strong> Defining routes as constants avoided typos and made back-stack behaviour easier to reason about. Passing the same ViewModel into every screen kept the detail page and the dashboard consistent.</p>
+            </div>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/POle5z5k4Ws" title="Lab 4 navigation and ViewModel demo" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=POle5z5k4Ws" target="_blank" rel="noopener">Watch Lab 4 on YouTube</a>
+          </div>
+        </article>
+
+        <!-- Lab 5 -->
+        <article class="card">
+          <div class="card-top">
+            <h3>Lab 5 — Room local persistence</h3>
+            <span class="pill mint">Room</span>
+          </div>
+          <div class="shot-row">
+            <img class="card-shot" src="assets/images/lab5.png" alt="Huawei Health Today screen after a Room-backed sensor entry was saved and persisted" loading="lazy" />
+            <div>
+              <p><strong>What I built:</strong> <code>@Entity</code>, <code>@Dao</code>, a Room database singleton, a repository and <code>Flow</code> observation.</p>
+              <p><strong>Reflection:</strong> Room forced me to separate the UI model from the table. The first seed test showed zeros until I realised the insert was asynchronous; observing the DAO flow made the data appear at the right time and survive a restart.</p>
+            </div>
+          </div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/b64ge0wJocU" title="Lab 5 Room persistence demo" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=b64ge0wJocU" target="_blank" rel="noopener">Watch Lab 5 on YouTube</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-kicker">Project 1 & Project 2</div>
+      <h2>From a five-tab app to a connected health companion</h2>
+      <p class="section-sub">Both projects continue the same SDG 3 theme. Each card links to its video and its own GitHub repository.</p>
+
+      <!-- Project 1 -->
+      <article class="card project-card">
+        <div class="project-copy">
+          <h3>Project 1 — Huawei Health (6-screen app)</h3>
+          <div class="project-meta">
+            <span class="tag">Lab 4 + features</span>
+            <span class="tag">5 bottom tabs</span>
+            <span class="tag">Shared ViewModel</span>
+          </div>
+          <p>
+            <strong>Problem.</strong> Students often track one habit at a time. Huawei Health brings movement,
+            sleep, food and weight into one daily dashboard with a 7-day trend and a wellness score.
+          </p>
+          <p>
+            <strong>Features.</strong> Today, History, Add, Insights and Profile are the five bottom-bar tabs;
+            Detail is the sixth screen. A single <code>HealthViewModel</code> shares all state. The app computes
+            a wellness score from movement (40%), sleep (35%) and nutrition (25%).
+          </p>
+          <ul>
+            <li>Six screens and five working bottom-bar destinations</li>
+            <li>Four check-in types with intensity and date persistence</li>
+            <li>Weekly bar chart, sparklines, progress rings and streaks</li>
+            <li>Goal editing and reset demo data</li>
+          </ul>
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://github.com/L1UYUL1N/A206211_LIUYULIN_NORIZAL_Project1" target="_blank" rel="noopener">Project 1 GitHub</a>
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=G5ILB-lBX34" target="_blank" rel="noopener">Project 1 VSR</a>
+            <a class="btn btn-ghost" href="assets/docs/Project1_Report.pdf" target="_blank" rel="noopener">Report</a>
+            <a class="btn btn-ghost" href="assets/docs/Project1_ProblemStatement.pdf" target="_blank" rel="noopener">Problem statement</a>
+          </div>
+        </div>
+        <div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/G5ILB-lBX34" title="Project 1 VSR video" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="gallery" aria-label="Project 1 screenshots">
+            <figure><img src="assets/images/project1-1.png" alt="Project 1 Today dashboard" loading="lazy" /><figcaption>Today</figcaption></figure>
+            <figure><img src="assets/images/project1-2.png" alt="Project 1 History list" loading="lazy" /><figcaption>History</figcaption></figure>
+            <figure><img src="assets/images/project1-3.png" alt="Project 1 Insights weekly trend" loading="lazy" /><figcaption>Insights</figcaption></figure>
+            <figure><img src="assets/images/project1-4.png" alt="Project 1 Add form" loading="lazy" /><figcaption>Add</figcaption></figure>
+            <figure><img src="assets/images/project1-5.png" alt="Project 1 record detail" loading="lazy" /><figcaption>Detail</figcaption></figure>
+            <figure><img src="assets/images/project1-6.png" alt="Project 1 profile screen" loading="lazy" /><figcaption>Profile</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card project-card">
+        <div class="project-copy">
+          <h3>Project 2 — Huawei Health (9-screen connected app)</h3>
+          <div class="project-meta">
+            <span class="tag">Room</span>
+            <span class="tag">Firestore</span>
+            <span class="tag">Retrofit</span>
+            <span class="tag">GPS + accelerometer</span>
+          </div>
+          <p>
+            <strong>Problem.</strong> Project 1 stored data in memory. Project 2 turns Huawei Health into a
+            persistent, connected and hardware-aware app while keeping the same SDG 3 mission.
+          </p>
+          <p>
+            <strong>Four pillars.</strong> Room stores check-ins and profile goals; Firestore powers a community
+            wellness board and backup; Retrofit loads live Open-Meteo air quality; GPS and the accelerometer
+            supply live input. The app now has nine screens, with five bottom tabs still unchanged.
+          </p>
+          <ul>
+            <li><strong>Room:</strong> check-ins survive app restarts; 11 JVM tests pass</li>
+            <li><strong>REST API:</strong> PM2.5, PM10, NO₂, O₃, CO, SO₂ and estimated AQI</li>
+            <li><strong>Sensors:</strong> GPS with permission and fallback; accelerometer with live X/Y/Z and peaks</li>
+            <li><strong>Firestore:</strong> <code>community_posts</code> and <code>users/{androidId}/entries</code>; live writes are enabled by adding <code>google-services.json</code></li>
+          </ul>
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://github.com/L1UYUL1N/A206211_LIUYULIN_NORIZAL_Project2" target="_blank" rel="noopener">Project 2 GitHub</a>
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=PROJECT2_VIDEO_ID" target="_blank" rel="noopener">Project 2 VSR</a>
+            <a class="btn btn-ghost" href="assets/docs/Project2_Report.pdf" target="_blank" rel="noopener">Report</a>
+            <a class="btn btn-ghost" href="assets/docs/Project2_VSR_Script.pdf" target="_blank" rel="noopener">VSR script</a>
+          </div>
+        </div>
+        <div>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/PROJECT2_VIDEO_ID" title="Project 2 VSR video" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="gallery" aria-label="Project 2 screenshots">
+            <figure><img src="assets/images/project2-1.png" alt="Project 2 Today screen with Live Tools card" loading="lazy" /><figcaption>Today + Live Tools</figcaption></figure>
+            <figure><img src="assets/images/project2-2.png" alt="Project 2 Environment screen with live air quality data" loading="lazy" /><figcaption>Environment API</figcaption></figure>
+            <figure><img src="assets/images/project2-3.png" alt="Project 2 Movement screen with accelerometer values" loading="lazy" /><figcaption>Movement sensor</figcaption></figure>
+            <figure><img src="assets/images/project2-4.png" alt="Project 2 Community screen with Firestore wellness board" loading="lazy" /><figcaption>Community</figcaption></figure>
+            <figure><img src="assets/images/project2-5.png" alt="Project 2 Room persistence proof after restart" loading="lazy" /><figcaption>Room persistence</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection">
+      <div class="section-kicker">Reflection</div>
+      <h2>Problems I actually hit — and what fixed them</h2>
+      <p class="section-sub">A specific account of the build, not a general summary.</p>
+      <div class="reflection">
+        <p>
+          The biggest Project 2 problem was not writing new screens; it was making four data sources coexist.
+          After renaming the application package to <code>com.huaweihealth.app</code>, old imports and generated
+          references stopped resolving. I moved the source tree, ran a clean build and rechecked the manifest
+          and Gradle namespace. That taught me to treat package changes as a refactor, not a file rename.
+        </p>
+        <p>
+          Room also behaved differently from the in-memory version. When I cleared app data and relaunched, the
+          Today cards first showed zero. The database seed and the flow collection were asynchronous, so the UI
+          rendered before the inserts completed. I inspected the <code>demo_data_seeded</code> preference and the
+          DAO, then verified that the Flow emission updated <code>uiState</code>; the same check became the
+          force-stop/restart test that proved persistence.
+        </p>
+        <p>
+          On the sensor screen, <code>FusedLocationProviderClient.getCurrentLocation</code> sometimes never
+          returned a fix on the emulator, which blocked the air-quality request. I added a four-second timeout
+          and a Kuala Lumpur fallback so Environment still works. For the accelerometer, I kept the
+          <code>SensorEventListener</code> inside <code>DisposableEffect</code> and throttled UI updates to avoid
+          constant recomposition.
+        </p>
+        <p>
+          Finally, <code>FirebaseApp.initializeApp()</code> failed until <code>google-services.json</code> existed.
+          I made the cloud repository optional, added an <code>isConfigured</code> check and a clearly labelled
+          local demo board, and documented the activation steps in <code>FIREBASE_SETUP.md</code>. The lesson was
+          that cloud features need graceful failure and a real project configuration; assumptions about
+          connectivity are not enough.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-kicker">Skills & Tech Stack</div>
+      <h2>Tools I can use and explain</h2>
+      <p class="section-sub">Everything below appears in the labs or in the two Huawei Health projects.</p>
+      <div class="skills">
+        <span class="skill">Kotlin</span>
+        <span class="skill">Jetpack Compose</span>
+        <span class="skill">Material 3</span>
+        <span class="skill">MVVM</span>
+        <span class="skill">Repository pattern</span>
+        <span class="skill">Navigation Compose</span>
+        <span class="skill">Room + KSP</span>
+        <span class="skill">StateFlow / Flow</span>
+        <span class="skill">Retrofit 2 + Gson</span>
+        <span class="skill">Firebase Firestore</span>
+        <span class="skill">SensorManager (accelerometer)</span>
+        <span class="skill">GPS / fused location</span>
+        <span class="skill">Coroutines</span>
+        <span class="skill">JUnit tests</span>
+        <span class="skill">GitHub Pages</span>
+        <span class="skill">Open-Meteo REST API</span>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <div class="section-kicker">Resources & References</div>
+      <h2>Links, APIs and acknowledgement</h2>
+      <p class="section-sub">Repositories, documentation and the tools used while learning.</p>
+      <ul class="resource-list">
+        <li><strong>Project 1 GitHub:</strong> <a href="https://github.com/L1UYUL1N/A206211_LIUYULIN_NORIZAL_Project1" target="_blank" rel="noopener">github.com/L1UYUL1N/A206211_LIUYULIN_NORIZAL_Project1</a></li>
+        <li><strong>Project 2 GitHub:</strong> <a href="https://github.com/L1UYUL1N/A206211_LIUYULIN_NORIZAL_Project2" target="_blank" rel="noopener">github.com/L1UYUL1N/A206211_LIUYULIN_NORIZAL_Project2</a></li>
+        <li><strong>GitHub profile:</strong> <a href="https://github.com/L1UYUL1N" target="_blank" rel="noopener">github.com/L1UYUL1N</a></li>
+        <li><strong>YouTube channel:</strong> <a href="https://www.youtube.com/channel/UCnlIvpnMTNaFD-RhlowQicw" target="_blank" rel="noopener">LIUYULIN — YouTube</a></li>
+        <li><strong>Air quality API:</strong> <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo Air Quality API</a> — free and keyless.</li>
+        <li><strong>Android documentation:</strong> Jetpack Compose, Room, Navigation Compose, Material 3, <code>SensorManager</code> and Fused Location Provider.</li>
+        <li><strong>Libraries:</strong> AndroidX Room 2.6.1, Retrofit 2.11.0 + Gson, Firebase Firestore (BoM 33.5.1), Navigation Compose 2.7.7.</li>
+        <li><strong>AI acknowledgement:</strong> DeepSeek was used as a coding and documentation assistant during development and debugging. The app was built, run and tested on the Android emulator; all submitted code and results were reviewed before submission.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>LIUYULIN (A206211)</strong> · FTSM, Universiti Kebangsaan Malaysia</p>
+    <p>TM2213 Mobile Application Programming · Instructor: Dr. Norizal · <a href="#home">Back to top</a></p>
+  </footer>
+</body>
+</html>
