@@ -557,7 +557,7 @@
             <span class="pill">Compose</span>
           </div>
           <div class="shot-row">
-            <img class="card-shot" src="assets/images/lab1.png" alt="Huawei Health Today dashboard built from Compose cards and rows" loading="lazy" />
+            <img class="card-shot" src="assets/images/lab1.png" alt="Huawei Health Today dashboard built from Compose cards and rows" />
             <div>
               <p><strong>What I built:</strong> nested <code>Row</code>, <code>Column</code>, <code>Box</code>, <code>Card</code> and <code>LazyVerticalGrid</code> layouts for the health dashboard.</p>
               <p><strong>Reflection:</strong> I learned that modifier order matters: padding before background changes the painted area, while padding after it changes the space around it. Using a two-column grid made the metric cards adapt on the emulator.</p>
@@ -578,7 +578,7 @@
             <span class="pill mint">State</span>
           </div>
           <div class="shot-row">
-            <img class="card-shot" src="assets/images/lab2.png" alt="Huawei Health new check-in form with text fields and selectable entry types" loading="lazy" />
+            <img class="card-shot" src="assets/images/lab2.png" alt="Huawei Health new check-in form with text fields and selectable entry types" />
             <div>
               <p><strong>What I built:</strong> form fields, selectable entry types and validation using <code>rememberSaveable</code> and <code>mutableStateOf</code>.</p>
               <p><strong>Reflection:</strong> Keeping input in observable state made the Add screen update immediately. I also learned to move shared data into the ViewModel instead of duplicating it in each composable.</p>
@@ -599,7 +599,7 @@
             <span class="pill violet">Material 3</span>
           </div>
           <div class="shot-row">
-            <img class="card-shot" src="assets/images/lab3.png" alt="Huawei Health Insights screen with orange and mint theme" loading="lazy" />
+            <img class="card-shot" src="assets/images/lab3.png" alt="Huawei Health Insights screen with orange and mint theme" />
             <div>
               <p><strong>What I built:</strong> a dark Material 3 theme with orange/mint accents, typography and shared card shapes.</p>
               <p><strong>Reflection:</strong> Centralising colours prevented inconsistent screens. I also had to check contrast on the dark surface, because a colour that looks good in the palette can become unreadable behind a chart.</p>
@@ -620,7 +620,7 @@
             <span class="pill">Navigation</span>
           </div>
           <div class="shot-row">
-            <img class="card-shot" src="assets/images/lab4.png" alt="Huawei Health History screen list of Room-backed entries" loading="lazy" />
+            <img class="card-shot" src="assets/images/lab4.png" alt="Huawei Health History screen list of Room-backed entries" />
             <div>
               <p><strong>What I built:</strong> <code>NavHost</code> routes, a shared <code>HealthViewModel</code>, a detail argument and a five-item bottom bar.</p>
               <p><strong>Reflection:</strong> Defining routes as constants avoided typos and made back-stack behaviour easier to reason about. Passing the same ViewModel into every screen kept the detail page and the dashboard consistent.</p>
@@ -641,7 +641,7 @@
             <span class="pill mint">Room</span>
           </div>
           <div class="shot-row">
-            <img class="card-shot" src="assets/images/lab5.png" alt="Huawei Health Today screen after a Room-backed sensor entry was saved and persisted" loading="lazy" />
+            <img class="card-shot" src="assets/images/lab5.png" alt="Huawei Health Today screen after a Room-backed sensor entry was saved and persisted" />
             <div>
               <p><strong>What I built:</strong> <code>@Entity</code>, <code>@Dao</code>, a Room database singleton, a repository and <code>Flow</code> observation.</p>
               <p><strong>Reflection:</strong> Room forced me to separate the UI model from the table. The first seed test showed zeros until I realised the insert was asynchronous; observing the DAO flow made the data appear at the right time and survive a restart.</p>
@@ -699,12 +699,12 @@
             <iframe src="https://www.youtube.com/embed/G5ILB-lBX34" title="Project 1 VSR video" allowfullscreen loading="lazy"></iframe>
           </div>
           <div class="gallery" aria-label="Project 1 screenshots">
-            <figure><img src="assets/images/project1-1.png" alt="Project 1 Today dashboard" loading="lazy" /><figcaption>Today</figcaption></figure>
-            <figure><img src="assets/images/project1-2.png" alt="Project 1 History list" loading="lazy" /><figcaption>History</figcaption></figure>
-            <figure><img src="assets/images/project1-3.png" alt="Project 1 Insights weekly trend" loading="lazy" /><figcaption>Insights</figcaption></figure>
-            <figure><img src="assets/images/project1-4.png" alt="Project 1 Add form" loading="lazy" /><figcaption>Add</figcaption></figure>
-            <figure><img src="assets/images/project1-5.png" alt="Project 1 record detail" loading="lazy" /><figcaption>Detail</figcaption></figure>
-            <figure><img src="assets/images/project1-6.png" alt="Project 1 profile screen" loading="lazy" /><figcaption>Profile</figcaption></figure>
+            <figure><img src="assets/images/project1-1.png" alt="Project 1 Today dashboard" /><figcaption>Today</figcaption></figure>
+            <figure><img src="assets/images/project1-2.png" alt="Project 1 History list" /><figcaption>History</figcaption></figure>
+            <figure><img src="assets/images/project1-3.png" alt="Project 1 Insights weekly trend" /><figcaption>Insights</figcaption></figure>
+            <figure><img src="assets/images/project1-4.png" alt="Project 1 Add form" /><figcaption>Add</figcaption></figure>
+            <figure><img src="assets/images/project1-5.png" alt="Project 1 record detail" /><figcaption>Detail</figcaption></figure>
+            <figure><img src="assets/images/project1-6.png" alt="Project 1 profile screen" /><figcaption>Profile</figcaption></figure>
           </div>
         </div>
       </article>
@@ -746,11 +746,11 @@
             <iframe src="https://www.youtube.com/embed/gUtwuGUt5oE" title="Project 2 VSR captioned walkthrough" allowfullscreen loading="lazy"></iframe>
           </div>
           <div class="gallery" aria-label="Project 2 screenshots">
-            <figure><img src="assets/images/project2-1.png" alt="Project 2 Today screen with Live Tools card" loading="lazy" /><figcaption>Today + Live Tools</figcaption></figure>
-            <figure><img src="assets/images/project2-2.png" alt="Project 2 Environment screen with live air quality data" loading="lazy" /><figcaption>Environment API</figcaption></figure>
-            <figure><img src="assets/images/project2-3.png" alt="Project 2 Movement screen with accelerometer values" loading="lazy" /><figcaption>Movement sensor</figcaption></figure>
-            <figure><img src="assets/images/project2-4.png" alt="Project 2 Community screen with Firestore wellness board" loading="lazy" /><figcaption>Community</figcaption></figure>
-            <figure><img src="assets/images/project2-5.png" alt="Project 2 Room persistence proof after restart" loading="lazy" /><figcaption>Room persistence</figcaption></figure>
+            <figure><img src="assets/images/project2-1.png" alt="Project 2 Today screen with Live Tools card" /><figcaption>Today + Live Tools</figcaption></figure>
+            <figure><img src="assets/images/project2-2.png" alt="Project 2 Environment screen with live air quality data" /><figcaption>Environment API</figcaption></figure>
+            <figure><img src="assets/images/project2-3.png" alt="Project 2 Movement screen with accelerometer values" /><figcaption>Movement sensor</figcaption></figure>
+            <figure><img src="assets/images/project2-4.png" alt="Project 2 Community screen with Firestore wellness board" /><figcaption>Community</figcaption></figure>
+            <figure><img src="assets/images/project2-5.png" alt="Project 2 Room persistence proof after restart" /><figcaption>Room persistence</figcaption></figure>
           </div>
         </div>
       </article>
