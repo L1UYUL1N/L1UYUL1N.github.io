@@ -351,12 +351,14 @@
 
     /* Gallery */
     .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: flex;
       gap: 0.65rem;
       margin-top: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
     }
     .gallery figure {
+      flex: 0 0 120px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -365,8 +367,7 @@
     .gallery img {
       border-radius: 10px;
       width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 220px;
+      height: 190px;
       object-fit: cover;
     }
     .gallery figcaption {
@@ -441,7 +442,7 @@
       .shot-row { grid-template-columns: 90px minmax(0, 1fr); }
       main { padding-top: 2.6rem; }
       .card { padding: 1rem; }
-      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery figure { flex-basis: 96px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
